@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لِسان: تعلّم الإنجليزية</title>
+<meta name="claude:search" content="تطبيق عربي لتعلّم الإنجليزية بدروس قصيرة: اختيار من متعدد وترتيب كلمات ومطابقة واستماع، مع نقاط وقلوب وسلسلة أيام. تطبيق تعليمي للمبتدئين يشبه دولينجو.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1fb;--card:#fff;--ink:#1c2555;--muted:#646c93;--line:#d3d8ee;--main:#3547b8;--sun:#f2a62b;--ok:#17845f;--no:#c8374f;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12162e;--card:#1d2345;--ink:#eef0ff;--muted:#a7aed3;--line:#353d6b;--main:#8796ff;--ok:#45c999;--no:#ff7d92;--on:#10142b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12162e;--card:#1d2345;--ink:#eef0ff;--muted:#a7aed3;--line:#353d6b;--main:#8796ff;--ok:#45c999;--no:#ff7d92;--on:#10142b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;font-size:18px}
+main{max-width:480px;margin:auto;padding:16px 16px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:115px;border:0;background:none;font-size:14px;padding:4px}
+nav .sel{color:var(--main);font-weight:800}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.box button{margin-top:8px}
+input{font:inherit;width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.unit{background:var(--main);color:var(--on);border-radius:14px;padding:8px 14px;margin:18px 0 0;font-weight:800}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:34px;font-weight:800;color:var(--main)}
+h2{font-size:22px;margin:20px 0 14px}
+.stats{display:flex;gap:12px;font-weight:600}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:10px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.go{width:100%;background:var(--main);border-color:var(--main);color:var(--on);font-weight:800;margin-top:20px}
+.path{position:relative;padding-inline-start:4px}
+.path::before{content:"";position:absolute;top:30px;bottom:30px;inset-inline-start:35px;width:6px;background:var(--line)}
+.stop{position:relative;display:flex;align-items:center;gap:14px;margin:18px 0}
+.stop button{width:68px;height:68px;border-radius:50%;font-size:28px;padding:0}
+.stop.done button{background:var(--sun);border-color:var(--sun)}
+.stop.now button{border-color:var(--main)}
+.stop small{display:block;color:var(--muted)}
+.top{display:flex;gap:10px;align-items:center}
+.bar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.big{font-size:30px;text-align:center;margin:18px 0;font-weight:800}
+.opts{display:grid;gap:10px}
+.two{grid-template-columns:1fr 1fr}
+.sel{border-color:var(--main);color:var(--main)}
+.row{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:6px 0;border-bottom:2px solid var(--line);margin-bottom:14px}
+[dir=ltr]{font-family:"Baloo Bhaijaan 2",sans-serif}
+.fb{margin-top:16px;font-weight:800;min-height:28px}
+.center{text-align:center;padding-top:40px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const units=[
+ {t:"التحيّات",i:"👋",w:[["Hello","مرحبًا"],["Thank you","شكرًا"],["Goodbye","مع السلامة"],["Please","من فضلك"]],s:[["Good morning my friend","صباح الخير يا صديقي"],["How are you today","كيف حالك اليوم"]]},
+ {t:"العائلة",i:"🏠",w:[["Mother","أم"],["Father","أب"],["Sister","أخت"],["Brother","أخ"]],s:[["This is my mother","هذه أمي"],["I have two brothers","لديّ أخوان"]]},
+ {t:"الطعام",i:"🍞",w:[["Bread","خبز"],["Water","ماء"],["Apple","تفاحة"],["Milk","حليب"]],s:[["I drink cold water","أنا أشرب ماءً باردًا"],["She eats a red apple","هي تأكل تفاحة حمراء"]]},
+ {t:"السفر",i:"✈️",w:[["Airport","مطار"],["Ticket","تذكرة"],["Hotel","فندق"],["Street","شارع"]],s:[["Where is the hotel","أين الفندق"],["I need a ticket","أحتاج إلى تذكرة"]]},
+ {t:"الأرقام",i:"🔢",w:[["One","واحد"],["Two","اثنان"],["Five","خمسة"],["Ten","عشرة"]],s:[["I have five books","لديّ خمسة كتب"],["She has two cats","لديها قطتان"]]},
+ {t:"المدرسة",i:"🎒",w:[["Book","كتاب"],["Teacher","معلّم"],["Pen","قلم"],["Lesson","درس"]],s:[["The teacher is here","المعلّم هنا"],["I read a book","أنا أقرأ كتابًا"]]},
+ {t:"العمل",i:"💼",w:[["Office","مكتب"],["Meeting","اجتماع"],["Job","وظيفة"],["Manager","مدير"]],s:[["I work in an office","أنا أعمل في مكتب"],["The meeting is today","الاجتماع اليوم"]]},
+ {t:"الصحة",i:"🩺",w:[["Doctor","طبيب"],["Head","رأس"],["Hospital","مستشفى"],["Medicine","دواء"]],s:[["I need a doctor","أحتاج إلى طبيب"],["My head hurts","رأسي يؤلمني"]]}
+];
+const app=document.getElementById('app');
+const day=d=>new Date(Date.now()-d*864e5).toDateString();
+let S={xp:0,done:0,streak:0,last:"",gems:50,hearts:5,at:Date.now(),goal:20,today:"",txp:0,sound:true,perfect:0,freeze:0,v:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem('lisan'))||{})}catch(e){}
+if(S.v!==2){S.done*=3;S.v=2}
+const save=()=>{try{localStorage.setItem('lisan',JSON.stringify(S))}catch(e){}};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const say=t=>{if(S.sound&&window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}};
+const streak=()=>S.last===day(0)||S.last===day(1)||(S.freeze&&S.last===day(2))?S.streak:0;
+const todayXP=()=>S.today===day(0)?S.txp:0;
+const regen=()=>{const n=Math.floor((Date.now()-S.at)/18e5);if(S.hearts>=5)S.at=Date.now();else if(n>0){S.hearts=Math.min(5,S.hearts+n);S.at+=n*18e5}};
+let ac;const beep=ok=>{if(!S.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?880:200;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}};
+
+function screen(tab,...kids){
+ regen();save();scrollTo(0,0);
+ const nav=el('nav',{},...[['🏠 تعلّم',home],['💪 تدريب',practice],['🏆 الدوري',league],['💎 المتجر',shop],['👤 حسابي',profile]].map(([t,f],i)=>el('button',{textContent:t,className:i===tab?'sel':'',onclick:f})));
+ app.replaceChildren(el('header',{},el('h1',{textContent:'لِسان'}),el('div',{className:'stats'},...['🔥 '+streak(),'⭐ '+S.xp,'💎 '+S.gems,'❤️ '+S.hearts].map(t=>el('span',{textContent:t})))),...kids,nav);
+}
+const box=(title,text,...more)=>el('div',{className:'box'},el('b',{textContent:title}),el('div',{textContent:text}),...more);
+const meter=(v,max)=>el('div',{className:'bar',style:'flex:none;margin-top:8px'},el('i',{style:'width:'+Math.min(100,v/max*100)+'%'}));
+const btn=(t,fn,off)=>el('button',{textContent:t,onclick:fn,disabled:!!off});
+
+function home(){
+ const kids=[box('هدف اليوم',todayXP()+' من '+S.goal+' نقطة',meter(todayXP(),S.goal))];
+ units.forEach((u,n)=>{
+  kids.push(el('div',{className:'unit',textContent:'الوحدة '+(n+1)+': '+u.t}));
+  const path=el('div',{className:'path'});
+  ['الكلمات','الجمل','اختبار الوحدة'].forEach((name,k)=>{
+   const id=n*3+k,open=id<=S.done;
+   path.append(el('div',{className:'stop '+(id<S.done?'done':id===S.done?'now':'')},
+    el('button',{textContent:open?(k===2?'👑':u.i):'🔒',disabled:!open,ariaLabel:name,onclick:()=>start(n,k)}),
+    el('div',{},name,el('small',{textContent:id<S.done?'مكتمل، اضغط للمراجعة':open?'ابدأ الآن':'أكمل السابق'}))));
+  });
+  kids.push(path);
+ });
+ screen(0,...kids);
+}
+
+function practice(){
+ const n=Math.floor(Math.random()*Math.max(1,Math.ceil(S.done/3)));
+ screen(1,el('h2',{textContent:'التدريب'}),
+  box('مراجعة ذكية','راجع ما تعلّمته واستعد قلبًا. لا تخسر قلوبًا هنا.',btn('ابدأ التدريب',()=>start(n,2,true))),
+  box('قاموسك','اضغط على أي كلمة لسماعها.',...units.slice(0,Math.floor(S.done/3)+1).flatMap(u=>u.w.map(w=>btn(w[0]+' — '+w[1],()=>say(w[0]))))));
+}
+
+function league(){
+ const rows=[['سلمى',260],['ياسين',190],['نور',130],['آدم',70],['ليان',30],['أنت',S.xp]].sort((a,b)=>b[1]-a[1]);
+ screen(2,el('h2',{textContent:'الدوري البرونزي'}),el('p',{textContent:'المنافسون هنا شخصيات افتراضية للتحفيز.'}),...rows.map(([name,x],i)=>box((i+1)+'. '+name,x+' نقطة')));
+}
+
+function shop(){
+ const buy=(cost,fn)=>()=>{S.gems-=cost;fn();shop()};
+ screen(3,el('h2',{textContent:'المتجر'}),
+  box('❤️ ملء القلوب','30 جوهرة. يعود قلب كل 30 دقيقة مجانًا.',btn('اشترِ',buy(30,()=>S.hearts=5),S.gems<30||S.hearts>=5)),
+  box('🧊 تجميد السلسلة',S.freeze?'لديك تجميد واحد جاهز.':'40 جوهرة. يحمي سلسلتك إذا غبت يومًا.',btn('اشترِ',buy(40,()=>S.freeze=1),S.gems<40||S.freeze)));
+}
+
+function profile(){
+ const badges=[['🥉 البداية','أكمل أول درس',S.done,1],['🔥 المواظب','سلسلة 7 أيام',streak(),7],['⭐ الجامع','اجمع 200 نقطة',S.xp,200],['🎯 الدقيق','5 دروس بلا أخطاء',S.perfect,5],['🎓 الخريج','أنهِ كل الدروس',S.done,units.length*3]];
+ screen(4,el('h2',{textContent:'حسابي'}),
+  box('الهدف اليومي',S.goal+' نقطة',...[10,20,50].map(g=>btn(g+' نقطة',()=>{S.goal=g;profile()},S.goal===g))),
+  box('الأصوات',S.sound?'مفعّلة':'متوقفة',btn('تبديل',()=>{S.sound=!S.sound;profile()})),
+  el('h2',{textContent:'الإنجازات'}),...badges.map(([t,d,v,m])=>box(t,d+' ('+Math.min(v,m)+'/'+m+')',meter(v,m))));
+}
+
+function start(n,k,prac){
+ regen();
+ if(!prac&&!S.hearts)return shop();
+ const u=units[n],words=mix(u.w);
+ const choose=words.slice(0,3).map(w=>({type:'choose',w})),listen={type:'listen',w:words[3]},write={type:'write',w:words[0]};
+ const build=u.s.map(s=>({type:'build',s}));
+ const q=k===0?[...choose,listen,{type:'match'}]:k===1?[...build,listen,write,{type:'match'}]:mix([...choose.slice(0,2),...build,listen,write]);
+ run({n,k,prac,miss:0},q,q.length,0);
+}
+
+function run(L,q,total,good){
+ const n=L.n;
+ if(!L.prac&&!S.hearts)return end('نفدت القلوب','تدرّب لتستعيد قلبًا، أو زر المتجر.',practice,'إلى التدريب');
+ if(!q.length){
+  const gain=10+(L.miss?0:5);S.xp+=gain;S.txp=todayXP()+gain;S.today=day(0);S.gems+=5;
+  if(L.prac)S.hearts=Math.min(5,S.hearts+1);else{if(n*3+L.k===S.done)S.done++;if(!L.miss)S.perfect++}
+  if(S.last!==day(0)){if(S.last===day(2)&&S.freeze)S.freeze=0,S.streak++;else S.streak=S.last===day(1)?S.streak+1:1;S.last=day(0)}
+  save();return end('🎉 أحسنت!','+'+gain+' نقطة و +5 جواهر'+(L.miss?'':'، درس بلا أخطاء!'),home,'تابع الرحلة');
+ }
+ const u=units[n],c=q[0],body=el('div'),fb=el('div',{className:'fb',role:'status'});
+ const check=el('button',{className:'go',textContent:'تحقّق',disabled:true});
+ let answer,right;
+ const pick=(box,b,v)=>{[...box.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');answer=v;check.disabled=false};
+ const finish=ok=>{
+  beep(ok);if(ok)good++;else{L.miss++;if(!L.prac){S.hearts--;save()}}
+  body.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+  fb.textContent=ok?'إجابة صحيحة ✔':'الصواب: '+right;fb.style.color=ok?'var(--ok)':'var(--no)';
+  const rest=q.slice(1);if(!ok)rest.push(c);
+  check.textContent='التالي';check.disabled=false;check.onclick=()=>run(L,rest,total,good);
+ };
+ if(c.type==='choose'||c.type==='listen'){
+  const listen=c.type==='listen';right=listen?c.w[0]:c.w[1];
+  const box=el('div',{className:'opts'});
+  mix(u.w).forEach(w=>{const v=listen?w[0]:w[1];const b=el('button',{textContent:v,dir:'auto',onclick:()=>pick(box,b,v)});box.append(b)});
+  body.append(el('h2',{textContent:listen?'ماذا سمعت؟':'ما معنى هذه الكلمة؟'}),
+   listen?el('div',{className:'big'},el('button',{textContent:'🔊 استمع',onclick:()=>say(c.w[0])})):el('div',{className:'big',dir:'ltr',textContent:c.w[0],onclick:()=>say(c.w[0])}),box);
+ }else if(c.type==='build'){
+  right=c.s[0];const words=c.s[0].split(' ');
+  const line=el('div',{className:'row',dir:'ltr'}),bank=el('div',{className:'row',dir:'ltr'});
+  const sync=()=>{answer=[...line.children].map(b=>b.textContent).join(' ');check.disabled=!line.children.length};
+  mix([...words,...mix(['cat','blue','go','very']).slice(0,2)]).forEach(w=>{const b=el('button',{textContent:w,onclick:()=>{(b.parentNode===bank?line:bank).append(b);sync()}});bank.append(b)});
+  body.append(el('h2',{textContent:'رتّب الترجمة الإنجليزية'}),el('div',{className:'big',textContent:c.s[1]}),line,bank);
+ }else if(c.type==='write'){
+  right=c.w[0];
+  const inp=el('input',{dir:'ltr',placeholder:'اكتب بالإنجليزية',autocomplete:'off',autocapitalize:'off',oninput:()=>{answer=inp.value.trim().toLowerCase()===right.toLowerCase()?right:inp.value;check.disabled=!inp.value.trim()}});
+  body.append(el('h2',{textContent:'اكتب الكلمة بالإنجليزية'}),el('div',{className:'big',textContent:c.w[1]}),inp);
+ }else{
+  const grid=el('div',{className:'opts two'});let first=null,left=u.w.length,slips=0;
+  const en=mix(u.w.map((w,i)=>[w[0],i,'en'])),ar=mix(u.w.map((w,i)=>[w[1],i,'ar']));
+  en.flatMap((e,i)=>[ar[i],e]).forEach(([t,id,side])=>{
+   const b=el('button',{textContent:t,dir:'auto',onclick:()=>{
+    if(side==='en')say(t);
+    if(!first||first.side===side){first&&first.b.classList.remove('sel');first={b,id,side};b.classList.add('sel');fb.textContent='';return}
+    first.b.classList.remove('sel');
+    if(first.id===id){b.disabled=first.b.disabled=true;if(!--left){right='راجع الأزواج مرة أخرى';finish(slips<3)}}
+    else{slips++;fb.textContent='ليسا متطابقين، جرّب غيرهما'}
+    first=null}});
+   grid.append(b)});
+  body.append(el('h2',{textContent:'طابق الكلمة بمعناها'}),grid);
+  check.disabled=true;
+ }
+ check.onclick=()=>finish(answer===right);
+ app.replaceChildren(el('div',{className:'top'},el('button',{textContent:'✕',ariaLabel:'خروج',onclick:home}),
+  el('div',{className:'bar'},el('i',{style:'width:'+good/total*100+'%'})),el('b',{textContent:L.prac?'💪':'❤️ '+S.hearts})),body,fb,check);
+}
+
+function end(title,text,fn,label){
+ app.replaceChildren(el('div',{className:'center'},el('h1',{textContent:title}),el('p',{textContent:text}),el('button',{className:'go',textContent:label,onclick:fn})));
+}
+home();
+</script>
+</body>
+</html>
